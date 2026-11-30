@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { AudioLines, LogOut } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "@/utils/trpc/api";
 import { createSupabaseComponentClient } from "@/utils/supabase/clients/component";
 import { Button } from "./ui/button";
@@ -14,8 +14,18 @@ export default function Header({ configured }: { configured: boolean }) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const utils = api.useUtils();
+  const [userId, setUserId] = useState<string | null | undefined>(
+    configured ? undefined : null,
+  );
+  useEffect(() => {
+    if (!configured) return;
+    const { data } = createSupabaseComponentClient().auth.onAuthStateChange(
+      (_event, session) => setUserId(session?.user.id ?? null),
+    );
+    return () => data.subscription.unsubscribe();
+  }, [configured]);
   const { data: profile } = api.profiles.me.useQuery(undefined, {
-    enabled: configured,
+    enabled: Boolean(userId),
   });
   const [error, setError] = useState("");
   const [leaving, setLeaving] = useState(false);
@@ -67,10 +77,10 @@ export default function Header({ configured }: { configured: boolean }) {
           ))}
         </nav>
         <div className="header-actions">
-          {profile ? (
+          {userId ? (
             <>
               <Link href="/account" className="profile-link">
-                {profile.name}
+                {profile?.id === userId ? profile.name : "Account"}
               </Link>
               <Button
                 variant="ghost"
@@ -81,7 +91,7 @@ export default function Header({ configured }: { configured: boolean }) {
                 <LogOut size={18} />
               </Button>
             </>
-          ) : (
+          ) : userId === null ? (
             <>
               <Link className="login-link" href="/login">
                 Log in
@@ -90,7 +100,7 @@ export default function Header({ configured }: { configured: boolean }) {
                 Get started <span aria-hidden="true">↗</span>
               </Link>
             </>
-          )}
+          ) : null}
         </div>
       </div>
       {error && (

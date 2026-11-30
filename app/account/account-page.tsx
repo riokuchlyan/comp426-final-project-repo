@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { api } from "@/utils/trpc/api";
 import { Button } from "@/components/ui/button";
@@ -57,9 +56,6 @@ export default function AccountPage() {
           <Button variant="primary" type="submit" disabled={update.isPending}>
             {update.isPending ? "Saving…" : "Save name"}
           </Button>
-          <Link className="text-link" href="/forgot-password">
-            Reset your password
-          </Link>
         </form>
       </div>
     </>

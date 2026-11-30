@@ -9,13 +9,7 @@ import { createSupabaseComponentClient } from "@/utils/supabase/clients/componen
 import { Button } from "./ui/button";
 import { ErrorMessage } from "./ui/feedback";
 
-type AuthMode = "login" | "signup" | "forgot" | "reset";
-const titles = {
-  login: "Log in",
-  signup: "Create an account",
-  forgot: "Forgot your password?",
-  reset: "Reset your password",
-};
+type AuthMode = "login" | "signup";
 
 export default function AuthForm({
   mode,
@@ -65,26 +59,11 @@ export default function AuthForm({
           setMessage(
             "Check your email for a confirmation link, then come back and log in.",
           );
-      } else if (mode === "login") {
+      } else {
         const { error } = await supabase.auth.signInWithPassword({
           email: email.trim(),
           password,
         });
-        if (error) throw error;
-        signedIn();
-      } else if (mode === "forgot") {
-        const { error } = await supabase.auth.resetPasswordForEmail(
-          email.trim(),
-          {
-            redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
-          },
-        );
-        if (error) throw error;
-        setMessage(
-          "If an account exists for that email, a password reset link is on its way.",
-        );
-      } else {
-        const { error } = await supabase.auth.updateUser({ password });
         if (error) throw error;
         signedIn();
       }
@@ -102,7 +81,7 @@ export default function AuthForm({
   return (
     <div className="auth-layout">
       <section className="auth-form">
-        <h1>{titles[mode]}</h1>
+        <h1>{mode === "signup" ? "Create an account" : "Log in"}</h1>
         {!configured ? (
           <div className="form-stack">
             <p>
@@ -133,41 +112,30 @@ export default function AuthForm({
                 />
               </label>
             )}
-            {mode !== "reset" && (
-              <label>
-                Email
-                <input
-                  type="email"
-                  autoComplete="email"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  required
-                  placeholder="you@example.com"
-                />
-              </label>
-            )}
-            {mode !== "forgot" && (
-              <label>
-                Password
-                <input
-                  type="password"
-                  autoComplete={
-                    mode === "login" ? "current-password" : "new-password"
-                  }
-                  minLength={8}
-                  maxLength={72}
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  required
-                  placeholder="At least 8 characters"
-                />
-              </label>
-            )}
-            {mode === "login" && (
-              <Link href="/forgot-password" className="text-link">
-                Forgot password?
-              </Link>
-            )}
+            <label>
+              Email
+              <input
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+                placeholder="you@example.com"
+              />
+            </label>
+            <label>
+              Password
+              <input
+                type="password"
+                autoComplete={mode === "login" ? "current-password" : "new-password"}
+                minLength={8}
+                maxLength={72}
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+                placeholder="At least 8 characters"
+              />
+            </label>
             <ErrorMessage message={error} />
             {message && (
               <p className="success-message" role="status">
@@ -179,11 +147,7 @@ export default function AuthForm({
                 ? "Please wait…"
                 : mode === "signup"
                   ? "Create account"
-                  : mode === "forgot"
-                    ? "Send reset link"
-                    : mode === "reset"
-                      ? "Save password"
-                      : "Log in"}
+                  : "Log in"}
             </Button>
           </form>
         )}
@@ -192,12 +156,10 @@ export default function AuthForm({
             <>
               Already have an account? <Link href="/login">Log in</Link>
             </>
-          ) : mode === "login" ? (
+          ) : (
             <>
               Need an account? <Link href="/signup">Create an account</Link>
             </>
-          ) : (
-            <Link href="/login">Back to log in</Link>
           )}
         </p>
       </section>

@@ -10,18 +10,12 @@ export async function GET(request: Request) {
   const type = url.searchParams.get("type");
   if (
     token_hash &&
-    (type === "signup" || type === "email" || type === "recovery") &&
+    (type === "signup" || type === "email") &&
     isConfigured()
   ) {
     const supabase = await createSupabaseServerClient();
     const { error } = await supabase.auth.verifyOtp({ token_hash, type });
-    if (!error)
-      return NextResponse.redirect(
-        new URL(
-          type === "recovery" ? "/reset-password" : "/boards",
-          url.origin,
-        ),
-      );
+    if (!error) return NextResponse.redirect(new URL("/boards", url.origin));
   }
   return NextResponse.redirect(new URL("/login?notice=expired", url.origin));
 }

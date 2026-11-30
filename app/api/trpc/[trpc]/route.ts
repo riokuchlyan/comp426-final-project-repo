@@ -14,11 +14,12 @@ function handler(request: Request) {
       if (error.code !== "INTERNAL_SERVER_ERROR") return;
       let cause: Error = error;
       while (cause.cause instanceof Error) cause = cause.cause;
-      console.error("tRPC request failed", {
+      const details = {
         procedure: path,
         error: cause.name,
         code: "code" in cause ? cause.code : undefined,
-      });
+      };
+      console.error(`tRPC request failed ${JSON.stringify(details)}`);
     },
   });
 }

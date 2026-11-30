@@ -713,10 +713,6 @@ textarea {
   text-decoration: underline;
   font-weight: 700;
 }
-.auth-form .text-link {
-  margin-top: 0;
-  font-size: 12px;
-}
 .search-bar {
   display: flex;
   gap: 12px;
