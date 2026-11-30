@@ -278,7 +278,10 @@ export default function BoardPage({ boardId }: { boardId: string }) {
               onClick={async () => {
                 try {
                   await deleteBoard.mutateAsync({ boardId });
-                  await utils.boards.mine.invalidate();
+                  await Promise.all([
+                    utils.boards.mine.invalidate(),
+                    utils.boards.explore.invalidate(),
+                  ]);
                   router.push("/boards");
                 } catch (error) {
                   setError(

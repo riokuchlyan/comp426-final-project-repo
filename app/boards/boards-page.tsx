@@ -49,7 +49,10 @@ export default function BoardsPage() {
           <BoardForm
             onSave={async (values) => {
               const board = await create.mutateAsync(values);
-              await utils.boards.mine.invalidate();
+              await Promise.all([
+                utils.boards.mine.invalidate(),
+                utils.boards.explore.invalidate(),
+              ]);
               router.push(`/boards/${board.id}`);
             }}
           />

@@ -48,7 +48,14 @@ export default function UploadSound({
       const supabase = createSupabaseComponentClient();
       const { error } = await supabase.storage
         .from("sounds")
-        .uploadToSignedUrl(path, prepared.token, file, { contentType });
+        // Storage reads the type from the blob itself, and some browsers label
+        // audio files with a type the bucket rejects. Send the detected type.
+        .uploadToSignedUrl(
+          path,
+          prepared.token,
+          new Blob([file], { type: contentType }),
+          { contentType },
+        );
       if (error) throw error;
       setStatus("Saving to your library…");
       await create.mutateAsync({

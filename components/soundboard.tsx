@@ -97,7 +97,11 @@ export default function Soundboard({
         event.ctrlKey ||
         event.metaKey ||
         event.altKey ||
-        target.closest("input, textarea, select, [contenteditable='true']") ||
+        // Sliders and checkboxes keep focus after use, so only typing fields
+        // should swallow shortcuts.
+        target.closest(
+          "input:not([type='range']):not([type='checkbox']), textarea, select, [contenteditable='true']",
+        ) ||
         document.querySelector("dialog[open]")
       )
         return;

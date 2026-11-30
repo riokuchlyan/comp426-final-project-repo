@@ -31,7 +31,11 @@ export default function AccountPage() {
               await update.mutateAsync({
                 name: String(data.get("name")).trim(),
               });
-              await utils.profiles.me.invalidate();
+              // Board lists and board pages show the owner name too.
+              await Promise.all([
+                utils.profiles.me.invalidate(),
+                utils.boards.invalidate(),
+              ]);
               setSaved(true);
             } catch {}
           }}

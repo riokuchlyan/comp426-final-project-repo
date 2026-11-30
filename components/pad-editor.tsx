@@ -24,7 +24,12 @@ export default function PadEditor({
     event.preventDefault();
     const result = PadSettings.safeParse(draft);
     if (!result.success) {
-      setError(result.error.issues[0].message);
+      const field = result.error.issues[0].path[0];
+      setError(
+        field === "shortcut"
+          ? "Use a single letter or number as the shortcut."
+          : `Enter a pad ${String(field)}.`,
+      );
       return;
     }
     setSaving(true);

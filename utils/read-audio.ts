@@ -9,7 +9,11 @@ export async function readAudio(file: File) {
   if (!contentType) throw new Error("Choose an MP3, WAV, or OGG audio file.");
   const context = new AudioContext();
   try {
-    const audio = await context.decodeAudioData(buffer);
+    const audio = await context.decodeAudioData(buffer).catch(() => {
+      throw new Error(
+        "That audio file is damaged or in an unsupported format.",
+      );
+    });
     if (audio.duration > 30)
       throw new Error("Keep your clip to 30 seconds or less.");
     if (audio.duration <= 0) throw new Error("This clip is empty.");

@@ -1,5 +1,6 @@
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
+import { ZodError } from "zod";
 import {
   createSupabaseServerClient,
   isConfigured,
@@ -14,6 +15,15 @@ export async function createTRPCContext() {
   return { user, supabase };
 }
 
+// Input validation failures otherwise reach the page as a raw JSON array.
+function validationMessage(error: ZodError) {
+  const issue = error.issues[0];
+  const field = String(issue?.path[0] ?? "input");
+  if (field === "boardId") return "This board is private or no longer exists.";
+  if (field === "soundId") return "Sound not found.";
+  return `Check the ${field} field and try again.`;
+}
+
 const t = initTRPC.context<typeof createTRPCContext>().create({
   transformer: superjson,
   errorFormatter({ shape, error }) {
@@ -22,7 +32,9 @@ const t = initTRPC.context<typeof createTRPCContext>().create({
       message:
         error.code === "INTERNAL_SERVER_ERROR"
           ? "Something went wrong. Please try again."
-          : shape.message,
+          : error.cause instanceof ZodError
+            ? validationMessage(error.cause)
+            : shape.message,
     };
   },
 });

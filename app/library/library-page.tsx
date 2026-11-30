@@ -58,7 +58,9 @@ export default function LibraryPage() {
                 <p className="muted">
                   {sound.duration.toFixed(1)}s ·{" "}
                   {(sound.size / 1024).toFixed(0)} KB ·{" "}
-                  {sound.contentType.split("/")[1].toUpperCase()}
+                  {sound.contentType === "audio/mpeg"
+                    ? "MP3"
+                    : sound.contentType.split("/")[1].toUpperCase()}
                 </p>
               </div>
               <audio
