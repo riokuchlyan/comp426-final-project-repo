@@ -36,9 +36,9 @@ export default function AuthForm({
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const signedIn = async () => {
+  const signedIn = () => {
     queryClient.clear();
-    await utils.profiles.me.fetch();
+    void utils.profiles.me.prefetch();
     router.replace("/boards");
     router.refresh();
   };
@@ -60,7 +60,7 @@ export default function AuthForm({
           },
         });
         if (error) throw error;
-        if (data.session) await signedIn();
+        if (data.session) signedIn();
         else
           setMessage(
             "Check your email for a confirmation link, then come back and log in.",
@@ -71,7 +71,7 @@ export default function AuthForm({
           password,
         });
         if (error) throw error;
-        await signedIn();
+        signedIn();
       } else if (mode === "forgot") {
         const { error } = await supabase.auth.resetPasswordForEmail(
           email.trim(),
@@ -86,7 +86,7 @@ export default function AuthForm({
       } else {
         const { error } = await supabase.auth.updateUser({ password });
         if (error) throw error;
-        await signedIn();
+        signedIn();
       }
     } catch (error) {
       setError(
