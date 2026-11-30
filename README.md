@@ -15,6 +15,14 @@ npm run dev
 
 Open http://localhost:3000. The playground works without account configuration. Saved boards, accounts, and sound uploads require Supabase.
 
+## Troubleshooting: "the database isn't working"
+
+Saved boards, accounts and uploads fail with "Something went wrong" when the Supabase values in `.env.local` point at a project that no longer exists, is paused, or has not had the setup SQL run. The server terminal now prints the real cause (`[trpc] <route> failed: ...`):
+
+- `tenant/user ... not found` or `ENOTFOUND`: the project ref is dead or wrong. Check that the URL in `NEXT_PUBLIC_SUPABASE_URL` opens in a browser, and restore the project if it is paused.
+- `relation "boards" does not exist`: run the setup SQL once (section 2 of `SUPABASE_SETUP.md`).
+- `Database is not configured`: `DATABASE_URL` is missing. Restart `npm run dev` after editing `.env.local`.
+
 ## Before submitting
 
 ```sh
