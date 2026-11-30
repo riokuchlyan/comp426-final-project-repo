@@ -56,7 +56,7 @@ export default function BoardPage({ boardId }: { boardId: string }) {
   if (board.isLoading) return <Loading />;
   if (!board.data)
     return (
-      <EmptyState emoji="🤫" title="This board is off the air.">
+      <EmptyState emoji="🤫" title="Board unavailable">
         <p>{board.error?.message || "The board could not be loaded."}</p>
         <Link className="button button-primary" href="/explore">
           Explore public boards
@@ -171,7 +171,7 @@ export default function BoardPage({ boardId }: { boardId: string }) {
           }
         />
       ) : (
-        <EmptyState emoji="🔈" title="This board needs a little noise.">
+        <EmptyState emoji="🔈" title="No sounds on this board">
           <p>
             {data.canEdit
               ? "Add a sound from your library or upload something new."
@@ -192,7 +192,7 @@ export default function BoardPage({ boardId }: { boardId: string }) {
         </p>
       )}
       {panel === "add" && (
-        <Modal title="Pick your reactions" onClose={() => open(null)}>
+        <Modal title="Add sounds" onClose={() => open(null)}>
           <div className="flex items-center justify-between mt-4 gap-3">
             <p className="muted text-sm">Add sounds from your library.</p>
             <Button onClick={() => open("upload")}>
@@ -223,7 +223,7 @@ export default function BoardPage({ boardId }: { boardId: string }) {
             </div>
           ) : (
             !library.error && (
-              <EmptyState emoji="📥" title="Bring your first sound.">
+              <EmptyState emoji="📥" title="Your library is empty">
                 <p>Upload a short clip to start your collection.</p>
               </EmptyState>
             )

@@ -41,7 +41,7 @@ export default function PadEditor({
   };
 
   return (
-    <Modal title="Make it yours" onClose={onClose}>
+    <Modal title="Edit pad" onClose={onClose}>
       <form onSubmit={save} className="form-stack">
         <label>
           Pad label

@@ -38,12 +38,8 @@ export default function LibraryPage() {
     <>
       <div className="page-heading">
         <div>
-          <span className="eyebrow">SAVE IT FOR THE PERFECT MOMENT</span>
-          <h1>My sounds.</h1>
-          <p className="muted">
-            Your personal stash of reactions. Upload once, use on any of your
-            boards.
-          </p>
+          <h1>My sounds</h1>
+          <p className="muted">Use your uploaded sounds on any of your boards.</p>
         </div>
         <Button variant="primary" onClick={() => setUploading(true)}>
           <Upload size={17} />
@@ -92,11 +88,8 @@ export default function LibraryPage() {
         </div>
       ) : (
         !sounds.error && (
-          <EmptyState emoji="📥" title="Your collection starts here.">
-            <p>
-              Upload a short MP3, WAV, or OGG. We&apos;ll keep it ready for your
-              next board.
-            </p>
+          <EmptyState emoji="📥" title="No sounds yet">
+            <p>Upload an MP3, WAV, or OGG file.</p>
             <Button variant="primary" onClick={() => setUploading(true)}>
               Upload your first sound
             </Button>
@@ -104,7 +97,7 @@ export default function LibraryPage() {
         )
       )}
       {uploading && (
-        <Modal title="Bring your own sound" onClose={() => setUploading(false)}>
+        <Modal title="Upload sound" onClose={() => setUploading(false)}>
           <UploadSound
             onComplete={() => {
               setUploading(false);

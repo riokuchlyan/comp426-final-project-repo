@@ -16,13 +16,7 @@ export default function ExplorePage() {
   return (
     <>
       <div className="page-heading">
-        <div>
-          <span className="eyebrow">THE INTERNET HAS A SOUNDBOARD</span>
-          <h1>Explore the noise.</h1>
-          <p className="muted">
-            Public boards from people with impeccable comedic timing. Probably.
-          </p>
-        </div>
+        <h1>Explore public boards</h1>
       </div>
       <form
         className="search-bar"
@@ -56,17 +50,9 @@ export default function ExplorePage() {
         !boards.error && (
           <EmptyState
             emoji="📻"
-            title={
-              search
-                ? "No boards on that frequency."
-                : "It's a little quiet here."
-            }
+            title={search ? "No matching boards" : "No public boards yet"}
           >
-            <p>
-              {search
-                ? "Try a different name or clear your search."
-                : "Publish a board to get the party started. Or try the playground while you wait."}
-            </p>
+            {search && <p>Try a different board name.</p>}
             <Link
               href={search ? "/boards" : "/"}
               className="button button-primary"

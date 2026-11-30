@@ -45,7 +45,6 @@ export default function BoardForm({
           maxLength={60}
           value={name}
           onChange={(event) => setName(event.target.value)}
-          placeholder="The group chat, but louder"
         />
       </label>
       <label>
@@ -54,7 +53,6 @@ export default function BoardForm({
           maxLength={240}
           value={description}
           onChange={(event) => setDescription(event.target.value)}
-          placeholder="What's the occasion?"
         />
       </label>
       <label className="checkbox-label">

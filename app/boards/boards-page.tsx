@@ -20,13 +20,7 @@ export default function BoardsPage() {
   return (
     <>
       <div className="page-heading">
-        <div>
-          <span className="eyebrow">YOUR PERSONAL NOISE COLLECTION</span>
-          <h1>My boards.</h1>
-          <p className="muted">
-            A board for every occasion. Especially the inappropriate ones.
-          </p>
-        </div>
+        <h1>My boards</h1>
         <Button variant="primary" onClick={() => setCreating(true)}>
           <Plus size={18} />
           New board
@@ -43,10 +37,7 @@ export default function BoardsPage() {
         </div>
       ) : (
         !boards.error && (
-          <EmptyState emoji="🎛️" title="Your first board is waiting.">
-            <p>
-              Give it a name, add sounds from your library, and make some noise.
-            </p>
+          <EmptyState emoji="🎛️" title="No boards yet">
             <Button variant="primary" onClick={() => setCreating(true)}>
               Create your first board
             </Button>

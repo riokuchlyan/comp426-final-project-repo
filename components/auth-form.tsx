@@ -11,10 +11,10 @@ import { ErrorMessage } from "./ui/feedback";
 
 type AuthMode = "login" | "signup" | "forgot" | "reset";
 const titles = {
-  login: "Welcome back.",
-  signup: "Join the chaos.",
+  login: "Log in",
+  signup: "Create an account",
   forgot: "Forgot your password?",
-  reset: "A fresh start.",
+  reset: "Reset your password",
 };
 
 export default function AuthForm({
@@ -101,21 +101,6 @@ export default function AuthForm({
 
   return (
     <div className="auth-layout">
-      <aside className="auth-art">
-        <span className="auth-emoji" aria-hidden="true">
-          🎛️
-        </span>
-        <h2>
-          Your jokes.
-          <br />
-          Your buttons.
-        </h2>
-        <p>
-          Make a board for your friends, your game night, or absolutely no
-          reason.
-        </p>
-        <span className="eyebrow">A LITTLE LOUD. A LOT OF FUN.</span>
-      </aside>
       <section className="auth-form">
         <h1>{titles[mode]}</h1>
         {!configured ? (
@@ -145,7 +130,6 @@ export default function AuthForm({
                   onChange={(event) => setName(event.target.value)}
                   maxLength={40}
                   required
-                  placeholder="What should we call you?"
                 />
               </label>
             )}
@@ -192,7 +176,7 @@ export default function AuthForm({
             )}
             <Button type="submit" variant="primary" disabled={busy}>
               {busy
-                ? "One sec…"
+                ? "Please wait…"
                 : mode === "signup"
                   ? "Create account"
                   : mode === "forgot"
@@ -206,11 +190,11 @@ export default function AuthForm({
         <p className="auth-switch">
           {mode === "signup" ? (
             <>
-              Already here? <Link href="/login">Log in</Link>
+              Already have an account? <Link href="/login">Log in</Link>
             </>
           ) : mode === "login" ? (
             <>
-              New around here? <Link href="/signup">Create an account</Link>
+              Need an account? <Link href="/signup">Create an account</Link>
             </>
           ) : (
             <Link href="/login">Back to log in</Link>

@@ -17,9 +17,7 @@ export default function BoardCard({ board }: { board: BoardSummary }) {
         </span>
       </div>
       <h2>{board.name}</h2>
-      <p className="muted">
-        {board.description || "A collection of perfectly timed reactions."}
-      </p>
+      {board.description && <p className="muted">{board.description}</p>}
       <div className="board-card-bottom">
         <span>
           {board.soundCount} {board.soundCount === 1 ? "sound" : "sounds"} · by{" "}

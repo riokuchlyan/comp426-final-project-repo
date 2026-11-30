@@ -12,7 +12,7 @@ export function Loading() {
   return (
     <div className="loading" role="status">
       <LoaderCircle className="animate-spin" size={22} />
-      <span>Loading the good stuff…</span>
+      <span>Loading…</span>
     </div>
   );
 }

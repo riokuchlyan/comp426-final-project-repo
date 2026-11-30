@@ -119,7 +119,7 @@ export default function Soundboard({
         <div className="player-status" role="status">
           <span className={`status-dot ${active.length ? "is-playing" : ""}`} />
           <span>
-            {active.length ? `${active.length} playing` : "Ready when you are"}
+            {active.length ? `${active.length} playing` : "Ready"}
           </span>
         </div>
         <div className="player-controls">
@@ -165,7 +165,7 @@ export default function Soundboard({
               </span>
               <span className="pad-name">{pad.label}</span>
               <span className="pad-bottom">
-                {playing.includes(pad.soundId) ? "NOW PLAYING" : "HIT IT"}
+                {playing.includes(pad.soundId) ? "NOW PLAYING" : "PLAY"}
                 <span className="mini-wave" aria-hidden="true">
                   ▂▅▃▇▂
                 </span>
@@ -202,8 +202,7 @@ export default function Soundboard({
       </div>
       <div className="board-bottom">
         <span>
-          <span className="desktop-tip">Use your keyboard or </span>tap a pad.
-          Make a scene.
+          Tap a pad to play.<span className="desktop-tip"> You can also use its keyboard shortcut.</span>
         </span>
         <label className="checkbox-label">
           <input

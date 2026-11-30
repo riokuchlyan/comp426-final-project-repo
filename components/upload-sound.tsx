@@ -75,7 +75,6 @@ export default function UploadSound({
 
   return (
     <form onSubmit={upload} className="form-stack">
-      <p className="muted">Your best reaction deserves its own button.</p>
       <label className="upload-zone">
         <Upload size={28} />
         <strong>{file ? file.name : "Choose an audio clip"}</strong>
@@ -101,7 +100,6 @@ export default function UploadSound({
           maxLength={60}
           required
           disabled={Boolean(status)}
-          placeholder="The perfect reaction"
         />
       </label>
       <p className="field-help">

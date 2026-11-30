@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Plus, Sparkles } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { demoPads } from "@/data/demo";
 import Soundboard from "@/components/soundboard";
@@ -55,31 +55,15 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <div>
-          <h1>
-            sound<span>bite</span>
-          </h1>
-          <Link href="/signup" className="text-link">
-            Make your own board <ArrowUpRight size={19} />
-          </Link>
-        </div>
-        <div className="hero-sticker" aria-hidden="true">
-          <span>100%</span>
-          <strong>unnecessary.</strong>
-          <span className="sticker-small">that&apos;s the point.</span>
-          <Sparkles size={27} />
-        </div>
+        <h1>
+          sound<span>bite</span>
+        </h1>
+        <Link href="/signup" className="text-link">
+          Make your own board <ArrowUpRight size={19} />
+        </Link>
       </section>
       <div className="section-heading">
-        <div>
-          <div className="flex items-center gap-3">
-            <h2>The usual suspects</h2>
-            <span className="tag">PLAYGROUND</span>
-          </div>
-          <p className="muted">
-            A few classics to get you started. Go on, press something.
-          </p>
-        </div>
+        <h2>Playground</h2>
         <Button onClick={() => setUploading(true)} disabled={pads.length >= 32}>
           <Plus size={17} />
           Add a sound
@@ -94,38 +78,11 @@ export default function HomePage() {
           )
         }
       />
-      <div className="playground-note">
-        <span>✳</span>
-        <p>
-          This is your playground. Changes last until you leave or refresh.{" "}
-          <Link href="/signup">Create an account</Link> to save your own boards.
-        </p>
-      </div>
-      <section className="how-it-works">
-        <div>
-          <span className="step-number">01</span>
-          <h3>Bring the sound.</h3>
-          <p>
-            Inside joke? Perfect reaction? Upload your own short audio clips.
-          </p>
-        </div>
-        <div>
-          <span className="step-number">02</span>
-          <h3>Make it a board.</h3>
-          <p>
-            Pick your colors, add an emoji, and give every sound a shortcut.
-          </p>
-        </div>
-        <div>
-          <span className="step-number">03</span>
-          <h3>Commit to the bit.</h3>
-          <p>
-            Play it for the room or send your friends a link. Timing is on you.
-          </p>
-        </div>
-      </section>
+      <p className="playground-note">
+        <Link href="/signup">Create an account</Link> to save your own boards.
+      </p>
       {uploading && (
-        <Modal title="Add to the chaos" onClose={() => setUploading(false)}>
+        <Modal title="Add a sound" onClose={() => setUploading(false)}>
           <UploadSound
             onLocalUpload={addLocalSound}
             onComplete={() => setUploading(false)}

@@ -7,7 +7,7 @@ import "@/styles/globals.css";
 export const metadata: Metadata = {
   title: { default: "soundbite", template: "%s · SoundBite" },
   description:
-    "Your reactions, on repeat. Upload sounds, build a meme soundboard, and share it with your friends.",
+    "Upload sounds, build a soundboard, and share your boards.",
 };
 
 export default function RootLayout({

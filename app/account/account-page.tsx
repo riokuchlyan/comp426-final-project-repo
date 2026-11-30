@@ -15,10 +15,7 @@ export default function AccountPage() {
   return (
     <>
       <div className="page-heading">
-        <div>
-          <span className="eyebrow">THE PERSON BEHIND THE BUTTONS</span>
-          <h1>Your account.</h1>
-        </div>
+        <h1>Your account</h1>
       </div>
       <div className="settings-panel">
         <h2>Display name</h2>
