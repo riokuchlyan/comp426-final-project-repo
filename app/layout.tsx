@@ -5,7 +5,7 @@ import Header from "@/components/header";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "SoundBite — For the bit.", template: "%s · SoundBite" },
+  title: { default: "soundbite", template: "%s · SoundBite" },
   description:
     "Your reactions, on repeat. Upload sounds, build a meme soundboard, and share it with your friends.",
 };
@@ -26,12 +26,6 @@ export default function RootLayout({
           <main id="main" className="page-container">
             {children}
           </main>
-          <footer className="site-footer">
-            <span>
-              soundbite. <span className="muted">Made for the bit.</span>
-            </span>
-            <span className="muted">Keep it short. Make it funny.</span>
-          </footer>
         </TRPCProvider>
       </body>
     </html>

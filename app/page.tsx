@@ -55,18 +55,10 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <div className="hero-copy">
-          <span className="eyebrow">
-            <span className="tiny-star">✳</span> SMALL CLIPS. BIG REACTIONS.
-          </span>
+        <div>
           <h1>
-            For the <span>bit.</span>
+            sound<span>bite</span>
           </h1>
-          <p>
-            The right sound at the absolutely wrong time.
-            <br className="desktop-tip" /> Build a meme soundboard. Become
-            everyone&apos;s problem.
-          </p>
           <Link href="/signup" className="text-link">
             Make your own board <ArrowUpRight size={19} />
           </Link>
